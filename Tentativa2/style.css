@@ -1,0 +1,289 @@
+:root {
+    /* Cores do Tema Escuro */
+    --bg-primary: #121212;         /* Fundo principal escuro */
+    --bg-secondary: #1e1e1e;       /* Fundo de cards/cabeçalhos */
+    --text-light: #e0e0e0;         /* Texto principal claro */
+    --text-muted: #8a8a8a;         /* Texto secundário/sutil */
+    --brand-color: #ee0000d2;        /* Cor primária de destaque (roxo) */
+    --brand-hover: #b30000;        /* Cor primária ao passar o mouse */
+    --danger-color: #CF6679;       /* Cor de perigo/erro/sair */
+    --danger-hover: #B00020;
+    --border-color: #333333;       /* Cor da borda para separação */
+    --shadow-light: rgba(0, 0, 0, 0.5); /* Sombra suave */
+}
+
+/* Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Containers e Layout */
+.container,
+form {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-light);
+}
+
+h1, h2, h3 {
+    color: #ffffff;
+    
+    text-align: center;
+}
+
+/* Links e Botões */
+a {
+    color: var(--brand-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--brand-hover);
+    text-decoration: underline;
+}
+
+.btn,
+input[type="submit"] {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: var(--brand-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+/* === BOTÃO DE SUPORTE FIXO (support-button) === */
+.support-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999; 
+    background-color: var(--brand-color);
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.btn:hover,
+input[type="submit"]:hover {
+    background-color: var(--brand-hover);
+    transform: translateY(-1px);
+}
+
+.logout-link,
+.logout-btn {
+    background-color: var(--danger-color);
+}
+
+.logout-link:hover,
+.logout-btn:hover {
+    background-color: var(--danger-hover);
+}
+
+/* Formulários */
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    background-color: #2a2a2a;
+    color: var(--text-light);
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--brand-color);
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Mensagens de Erro/Sucesso */
+.error-message {
+    color: var(--danger-color);
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Tabelas (Para denuncias.php) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    background-color: #242424;
+    border-radius: 10px;
+    overflow: hidden; /* Para que o radius funcione nas bordas da tabela */
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+table th {
+    background-color: #333333;
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+table tr:nth-child(even) {
+    background-color: #2a2a2a; /* Linhas zebradas */
+}
+
+table tr:hover {
+    background-color: #3a3a3a;
+    transition: background-color 0.3s;
+}
+
+/* Imagens */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.logo-large {
+    display: block;
+    margin: 30px auto;
+    width: 200px; /* Tamanho fixo para o logo Nexus */
+    height: 200px;
+}
+
+.icon-small {
+    width: 35px;
+    height: 35px;
+    vertical-align: middle;
+}
+
+.table-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Estilos Específicos para `lista.php` (Informações e Contatos) */
+.info-container {
+    margin-top: 20px;
+}
+
+.info-box {
+    background-color: #242424;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--brand-color); /* Destaque na borda */
+    box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+.info-box strong {
+    color: #ffffff;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-box span {
+    color: var(--text-muted);
+    font-size: 0.9em;
+    display: block;
+}
+
+.info-box a {
+    float:lef;
+    font-weight: bold;
+    color: var(--danger-color); /* Destacando o número de telefone */
+    margin-top: 10px;
+}
+
+.search-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    max-width: 500px;
+    display: inline-block;
+}
+
+/* Estilo para links grandes no rodapé */
+.footer-link-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    gap: 10px;
+    font-size: 1.2em;
+}
+
+.footer-link-group a {
+    padding: 10px 15px;
+    border: 2px solid var(--brand-color);
+    border-radius: 10px;
+    transition: background-color 0.3s;
+}
+
+.footer-link-group a:hover {
+    background-color: rgba(238, 0, 0, 0.678);
+    text-decoration: none;
+}
+
+/* Classes de alinhamento e utilidade */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
